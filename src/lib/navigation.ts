@@ -1,15 +1,16 @@
-export type Site = "corporate" | "advisory" | "engineering";
+export type Site = "corporate" | "advisory" | "engineering" | "india";
 
 const domain = "fruehling-corporate.de";
 export const hosts = {
   corporate: "www." + domain,
   advisory: "advisory." + domain,
+  india: "india." + domain,
   engineering: "engineering." + domain,
 } as const;
 
 export function siteFromHost(host: string | null): Site {
   const name = host?.toLowerCase().split(":")[0];
-  for (const site of ["advisory", "engineering"] as const) {
+  for (const site of ["advisory", "engineering", "india"] as const) {
     if (name === hosts[site] || name === site + ".localhost") return site;
   }
   return "corporate";
@@ -17,7 +18,7 @@ export function siteFromHost(host: string | null): Site {
 
 export function baseFor(site: Site, host: string | null) {
   const local = host?.match(
-    /^(?:(?:engineering|advisory)\.)?(?:localhost|127\.0\.0\.1)(:\d{1,5})?$/i,
+    /^(?:(?:engineering|advisory|india)\.)?(?:localhost|127\.0\.0\.1)(:\d{1,5})?$/i,
   );
   if (!local) return "https://" + hosts[site];
   const name = site === "corporate" ? "localhost" : site + ".localhost";
@@ -53,6 +54,21 @@ export const sites = {
     ],
     topics: ["pruefung", "verhandlung", "sonstiges"],
   },
+  india: {
+    brand: "India & Europe",
+    title:
+      "European representation for Indian manufacturers | India–Europe M&A",
+    description:
+      "Independent sales representation in Europe for Indian industrial suppliers. Market entry, acquisitions and partnerships between India and Europe with Carl Frühling.",
+    image: "carl.webp",
+    nav: [
+      ["Representation", "/#representation"],
+      ["Market entry", "/#entry"],
+      ["M&A", "/#transactions"],
+      ["About Carl", "/about"],
+    ],
+    topics: ["representation", "entry", "europe", "india", "sale", "other"],
+  },
   engineering: {
     brand: "Engineering",
     title: "Produktions-Profit-Tool für Fertigungsaufträge",
@@ -69,6 +85,12 @@ export const topics = {
   vorstellung: "Ein Unternehmen vorstellen",
   pruefung: "Operational Due Diligence",
   verhandlung: "Verhandlungsberatung",
+  representation: "Representation in Europe",
+  entry: "European market entry",
+  europe: "Acquisition or partner in Europe",
+  india: "Acquisition or partner in India",
+  sale: "Sale of a business",
+  other: "Other enquiry",
   tool: "Frage zum Produktions-Profit-Tool",
   sonstiges: "Sonstige Anfrage",
 };

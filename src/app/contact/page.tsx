@@ -12,6 +12,10 @@ const copy = {
     "Ihr Projekt besprechen",
     "Geht es um die Prüfung eines Betriebs oder eine Kundenverhandlung? Schildern Sie kurz die Aufgabe und Ihren Zeitrahmen.",
   ],
+  india: [
+    "Discuss your project",
+    "What do you manufacture, which market are you considering and what decision do you need to make? A short outline is enough.",
+  ],
   engineering: [
     "Frage zum Tool",
     "Bitte beschreiben Sie Ihre Frage zur Auftragskalkulation ohne vertrauliche Daten.",
@@ -30,17 +34,21 @@ export default async function Contact({
   searchParams: Params;
 }) {
   const site = await currentSite();
+  const en = site === "india";
   const { anliegen, status } = await searchParams;
   const [title, intro] = copy[site];
   return (
     <section className="wrap columns block">
       <div className="copy">
-        <span className="kicker">Kontakt · Carl Frühling</span>
+        <span className="kicker">
+          {en ? "Contact" : "Kontakt"} · Carl Frühling
+        </span>
         <h1 className="section-title">{title}</h1>
         <p>{intro}</p>
         <p>
-          Ihre Nachricht erreicht mich persönlich. Bitte übermitteln Sie keine
-          vertraulichen Unterlagen über dieses Formular.
+          {en
+            ? "Your message comes directly to me. Please leave out customer names, target names and confidential information."
+            : "Ihre Nachricht erreicht mich persönlich. Bitte übermitteln Sie keine vertraulichen Unterlagen über dieses Formular."}
         </p>
         <p>
           <a href="mailto:cfr@fruehling-corporate.de">
@@ -51,11 +59,11 @@ export default async function Contact({
         </p>
       </div>
       <div id="anfrage">
-        <Result status={status} />
+        <Result status={status} english={en} />
         {status !== "sent" && (
           <form method="post" action="/api/contact" className="fields">
             <label>
-              Ihr Anliegen
+              {en ? "Topic" : "Ihr Anliegen"}
               <select name="topic" defaultValue={selectedTopic(site, anliegen)}>
                 {sites[site].topics.map((key) => (
                   <option key={key} value={key}>
@@ -64,9 +72,9 @@ export default async function Contact({
                 ))}
               </select>
             </label>
-            <Identity />
+            <Identity english={en} />
             <label>
-              Nachricht
+              {en ? "Message" : "Nachricht"}
               <textarea
                 name="message"
                 rows={6}
@@ -75,9 +83,10 @@ export default async function Contact({
                 maxLength={4000}
               />
             </label>
-            <Consent />
+            <Consent english={en} />
             <button className="button" type="submit">
-              Anfrage senden <ArrowRight size={20} aria-hidden="true" />
+              {en ? "Send enquiry" : "Anfrage senden"}{" "}
+              <ArrowRight size={20} aria-hidden="true" />
             </button>
           </form>
         )}

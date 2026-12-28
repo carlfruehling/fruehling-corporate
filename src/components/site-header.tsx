@@ -13,6 +13,9 @@ export function SiteHeader({
   site: Site;
   config: Pick<(typeof sites)[Site], "brand" | "nav">;
 }) {
+  const english = site === "india";
+  const openLabel = english ? "Open menu" : "Menü öffnen";
+  const closeLabel = english ? "Close menu" : "Menü schließen";
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
 
@@ -35,7 +38,9 @@ export function SiteHeader({
           href="/"
           className="brand"
           onClick={() => setOpen(false)}
-          aria-label={"Fruehling " + config.brand + " – Start"}
+          aria-label={
+            "Fruehling " + config.brand + (english ? " – Home" : " – Start")
+          }
         >
           <Image
             className="brand-icon"
@@ -52,14 +57,19 @@ export function SiteHeader({
         <button
           ref={trigger}
           className="menu"
-          aria-label={open ? "Menü schließen" : "Menü öffnen"}
+          data-open={openLabel}
+          data-close={closeLabel}
+          aria-label={open ? closeLabel : openLabel}
           aria-expanded={open}
           aria-controls="nav"
           onClick={() => setOpen(!open)}
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav id="nav" aria-label="Hauptnavigation">
+        <nav
+          id="nav"
+          aria-label={english ? "Main navigation" : "Hauptnavigation"}
+        >
           {config.nav.map(([label, href]) => (
             <Link
               prefetch={false}
@@ -78,13 +88,15 @@ export function SiteHeader({
           onClick={() => setOpen(false)}
         >
           <span>
-            {site === "corporate"
-              ? "Gespräch vereinbaren"
-              : site === "advisory"
-                ? "Projekt besprechen"
-                : "Kontakt"}
+            {english
+              ? "Get in touch"
+              : site === "corporate"
+                ? "Gespräch vereinbaren"
+                : site === "advisory"
+                  ? "Projekt besprechen"
+                  : "Kontakt"}
           </span>
-          <span className="compact">Kontakt</span>
+          <span className="compact">{english ? "Contact" : "Kontakt"}</span>
           <ArrowUpRight size={19} aria-hidden="true" />
         </Link>
       </div>

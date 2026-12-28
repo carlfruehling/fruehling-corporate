@@ -1,3 +1,4 @@
+import { India } from "@/components/india";
 import Head from "next/head";
 import type { GetServerSideProps } from "next";
 import { SiteHeader } from "@/components/site-header";
@@ -19,7 +20,7 @@ const header=document.getElementById("start"),button=header.querySelector(".menu
 function toggle(open){
  header.querySelector(".bar").classList.toggle("open",open);
  button.setAttribute("aria-expanded",String(open));
- button.setAttribute("aria-label",open?"Menü schließen":"Menü öffnen");
+ button.setAttribute("aria-label",open?button.dataset.close:button.dataset.open);
 }
 button.onclick=()=>toggle(button.getAttribute("aria-expanded")!=="true");
 header.onkeydown=e=>{if(e.key==="Escape" && button.getAttribute("aria-expanded")==="true"){toggle(false);button.focus()}};
@@ -58,7 +59,10 @@ export default function Home({ site }: { site: Site }) {
         <link rel="canonical" href={url + "/"} />
         <link rel="icon" href="/favicon.svg" />
         <meta property="og:type" content="website" />
-        <meta property="og:locale" content="de_DE" />
+        <meta
+          property="og:locale"
+          content={site === "india" ? "en_GB" : "de_DE"}
+        />
         <meta property="og:site_name" content={name} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={data.description} />
@@ -70,7 +74,7 @@ export default function Home({ site }: { site: Site }) {
         <meta name="twitter:image" content={picture} />
       </Head>
       <a className="skip" href="#inhalt">
-        Zum Inhalt
+        {site === "india" ? "Skip to content" : "Zum Inhalt"}
       </a>
       <SiteHeader site={site} config={data} />
       <main id="inhalt">
@@ -82,6 +86,8 @@ export default function Home({ site }: { site: Site }) {
           <Succession />
         ) : site === "advisory" ? (
           <Advisory />
+        ) : site === "india" ? (
+          <India />
         ) : (
           <Engineering />
         )}

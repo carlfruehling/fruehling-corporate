@@ -1087,3 +1087,138 @@ textarea:focus-visible {
 .book h2 {
   margin-bottom: 60px;
 }
+
+/* India & Europe */
+body.india {
+  --paper: #fcfbf7;
+  --wash: #eef1f3;
+  --accent: #88511d;
+}
+.india-intro {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  padding-block: clamp(72px, 7vw, 122px);
+}
+.india-intro h1 {
+  font-size: clamp(48px, 5.3vw, 90px);
+  text-wrap: initial;
+}
+.india-intro em {
+  display: block;
+}
+.india-intro p {
+  margin: 26px 0 34px;
+  max-width: 48ch;
+  font-size: clamp(17px, 1.3vw, 22px);
+}
+.route-map {
+  position: relative;
+  margin-right: calc(-0.6 * var(--side));
+}
+.route-map img {
+  width: 100%;
+  height: auto;
+  opacity: 0.72;
+  mask-image: radial-gradient(ellipse, black 44%, transparent 76%);
+}
+.route-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.route-map text {
+  fill: white;
+  stroke: var(--ink);
+  stroke-width: 7;
+  paint-order: stroke;
+  font: 700 23px var(--sans);
+}
+.india #transactions h2 {
+  max-width: 22ch;
+}
+.deal-paths {
+  margin: 44px 0;
+}
+.deal-paths > div,
+.deal-note {
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.deal-paths h3 {
+  font: 500 clamp(31px, 2.7vw, 48px) var(--serif);
+  letter-spacing: -0.03em;
+}
+.india-person {
+  display: grid;
+  grid-template-columns: min(22vw, 220px) 1fr;
+  gap: 7vw;
+  align-items: center;
+  padding-block: clamp(54px, 6vw, 104px);
+}
+.india-person img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 0.81;
+  object-fit: cover;
+  object-position: top;
+}
+.india-person h2 {
+  margin-bottom: 20px;
+  max-width: 24ch;
+}
+@media (min-width: 941px) and (max-width: 1100px) {
+  .india .bar,
+  .india header nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 940px) {
+  .india-intro p {
+    font-size: 16px;
+  }
+  .india-intro .actions {
+    gap: 16px;
+  }
+}
+@media (max-width: 740px) {
+  .india-intro,
+  .india-person {
+    grid-template-columns: 1fr;
+  }
+  .india-intro {
+    padding-block: 46px 12px;
+  }
+  .india-intro h1 {
+    font-size: clamp(40px, 11vw, 62px);
+  }
+  .india-intro .kicker {
+    letter-spacing: 0.08em;
+    font-size: 10px;
+    margin-bottom: 20px;
+  }
+  .india-intro p {
+    margin: 18px 0 24px;
+  }
+  .india-intro .button {
+    gap: 10px;
+    padding: 14px;
+  }
+  .route-map {
+    width: min(100%, 420px);
+    margin: 18px auto 0;
+  }
+  .route-map text {
+    font-size: 26px;
+  }
+  .india-person img {
+    width: 112px;
+  }
+  .deal-note {
+    gap: 5px;
+  }
+  .india .brand small {
+    font-size: 15px;
+  }
+}

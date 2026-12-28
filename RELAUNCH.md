@@ -4,7 +4,7 @@
 
 Variante C trägt die Hauptmarke. Das Porträt und die Frage nach dem Fortbestand des Betriebs rücken Carl Frühling als persönlichen Nachfolger in den Mittelpunkt. Der erste Kontakt verlangt keinen Firmennamen. Der vollständige Firmenname, die eigene Erwerbsabsicht und die Rolle als künftiger Geschäftsführer sind im Suchprofil konkret benannt. Für Vermittler gibt es ein separates Kontaktanliegen. Finanzielle Grenzen, Eigenkapital und laufende Gespräche bleiben intern.
 
-Die Website bedient drei Zielgruppen unter getrennten Hosts. Wer auf der Hauptseite einen Nachfolger sucht, findet dort keine Verweise auf Beratungsleistungen oder Engineering. Bei einer Anfrage zur Kaufprüfung sollten Interessenkonflikte vor dem Austausch von Informationen geklärt werden. Advisory verwendet dieselbe Wortmarkenfamilie in Marineblau. Für Engineering ist ausschließlich der Zugang zum bestehenden Produktions-Profit-Tool eingerichtet. Die Anwendung selbst bleibt auf ihrem bisherigen Host.
+Die Website bedient vier Zielgruppen unter getrennten Hosts. Wer auf der Hauptseite einen Nachfolger sucht, findet dort keine Verweise auf Beratungsleistungen oder Engineering. Bei einer Anfrage zur Kaufprüfung sollten Interessenkonflikte vor dem Austausch von Informationen geklärt werden. Advisory verwendet dieselbe Wortmarkenfamilie in Marineblau. Für Engineering ist ausschließlich der Zugang zum bestehenden Produktions-Profit-Tool eingerichtet. Die Anwendung selbst bleibt auf ihrem bisherigen Host.
 
 | Studie | Bild, Typografie und Farbe | Einstieg und Navigation | Eignung |
 |---|---|---|---|
@@ -12,11 +12,32 @@ Die Website bedient drei Zielgruppen unter getrennten Hosts. Wer auf der Hauptse
 | B · Moderne Industrie | Zahnrad, Manrope, #16191D und #C43A12 | Industrie aus erster Hand, direkter Leistungszugang | Schnell verständlich für Einkäufer, für eine persönliche Übergabe zu produktorientiert. Beim Tool auf das Wesentliche reduziert. |
 | C · Persönliche Nachfolge | Porträt, Newsreader mit Kursivschnitt und Manrope, #143E32, #F8F5ED und #88512F | Wer führt Ihr Lebenswerk weiter? Direkter Weg zum Gespräch und Suchprofil | Beste Passung für Inhaber. Die fachliche Eignung für Vermittler folgt aus Werdegang und Suchprofil. Separater Vertrieb für die anderen Zielgruppen. |
 
+## India & Europe
+
+Der englische Auftritt unter `india.fruehling-corporate.de` richtet sich primär an Inhaber und Vertriebsleiter indischer Industrieunternehmen. Der erste Ansprechpartner sitzt in Hamburg und kennt aus eigener Arbeit sowohl die Leitung eines Werks in Pune als auch die Verhandlung mit Automobilherstellern. Das ist der Beleg für die Positionierung. Bestehende Geschäftsbeziehungen und Messekontakte sind keine öffentlichen Referenzen.
+
+### Welcher Auftrag passt?
+
+| Ausgangslage des Auftraggebers | Auftrag und Ergebnis | Empfohlenes Vergütungsmodell zur Diskussion |
+|---|---|---|
+| Ein indischer Zulieferer braucht bei europäischen Kunden einen Ansprechpartner vor Ort. | Laufende Vertretung für namentlich vereinbarte Kunden und Produktgruppen. Regelmäßige Kundenberichte mit Angeboten, offenen Entscheidungen und Terminen. | Monatliches Grundhonorar für reservierte Zeit. Reisebudget und eventuelle Vergütung für Neugeschäft gesondert klären. |
+| Ein Hersteller möchte nach einer Messe herausfinden, ob sich eine Präsenz lohnt. | Abgegrenztes Pilotprojekt mit einer Produktfamilie, ausgewählten Zielkunden, freigegebener Ansprache und einer Empfehlung für die nächste Entscheidung. | Projektpreis mit vereinbartem Umfang. Anschließend bewusst über Fortsetzung entscheiden. |
+| Ein Unternehmen sucht in Europa oder Indien einen Partner, Käufer oder Übernahmekandidaten. | Zunächst Suchprofil und begründete Auswahlliste. Erst nach Freigabe Kontakt zu Eigentümern. Für die engere Auswahl Werksbesuche, offene Investitionen und operative Risiken dokumentieren. | Phasen separat beauftragen und abrechnen. Keine öffentliche Preis- oder Erfolgszusage. |
+
+### Erstgespräch und Grenzen
+
+1. Nach Produktfamilie, vorhandenem Geschäft, Zielmarkt und der nächsten Entscheidung fragen. Zum Einstieg genügen anonymisierte Angaben.
+2. Vor dem Austausch von Unterlagen Überschneidungen mit bestehenden Mandaten, Wettbewerbern und eigenen Erwerbsinteressen prüfen. Konflikte vor einer Zusage auflösen oder Auftrag ablehnen. Bei einer Transaktion nur eine Seite vertreten.
+3. Ansprechpartner, zulässige Ansprache, Freigabegrenzen, Reisetätigkeit, Berichtsformat und Abbruchkriterien schriftlich festhalten. Exklusivität ausdrücklich nach Kunden, Produkten, Gebiet und Dauer eingrenzen.
+4. Bei Transaktionen den industriellen und kommerziellen Beitrag von Rechts-, Steuer- und Finanzierungsfragen abgrenzen. Zuständigkeiten vor Beginn benennen.
+
+Die Empfehlungen zu Honoraren und Abläufen sind interne Vorschläge. Vor Veröffentlichung Anbieterrolle der GmbH, tatsächliche Verfügbarkeit, Konfliktregeln, englische Rechtstexte und Bildrechte bestätigen. Die Karte verbindet zwei berufliche Stationen. Sie behauptet keine Niederlassung in Indien. Die Punktkarte in `public/medien/india-europe.png` verwendet die Landumrisse aus [world-atlas 2.0.2](https://www.npmjs.com/package/world-atlas/v/2.0.2) auf Basis von Natural Earth ohne politische Grenzen. Die Lizenz liegt neben der Grafik.
+
 ## Befunde zum Bestand
 
 Der öffentliche Abruf von [Start](https://www.fruehling-corporate.de/), [Profil](https://www.fruehling-corporate.de/about), [Downloads](https://www.fruehling-corporate.de/downloads), Kontakt, Impressum und Datenschutz stimmte in den wesentlichen Inhalten mit der Ausgangsversion überein. /tool führte über /downloads zum externen Angebot. Der Produktionsstand benannte eng gefasste Ertrags- und Umsatzkriterien und verwies auf die Eigenkapitalausstattung. Die alte private Adresse erschien im Impressum, in strukturierten Daten, in Fehlermeldungen sowie in beiden Downloads. Angaben zu pauschalen Ergebniseffekten und Verhandlungserfolgen wurden nicht übernommen.
 
-Die bisherige Homepage diente hauptsächlich Suchenden nach Due Diligence. Die Stammdomain leitete beim Abruf auf www weiter, die alten Canonicals und die Sitemap verwendeten jedoch den Host ohne www. Die neue Anwendung verwendet für Corporate durchgängig www und generiert Metadaten, strukturierte Daten, Sitemap und robots.txt je Host. Für Englisch empfiehlt sich bei tatsächlicher Übersetzung eine eigene Sprachroute /en mit korrespondierenden Sprachverweisen je Host. Bis dahin gibt es nur deutsche Inhalte. Die Hostauswahl ist von der Sprache getrennt.
+Die bisherige Homepage diente hauptsächlich Suchenden nach Due Diligence. Die Stammdomain leitete beim Abruf auf www weiter, die alten Canonicals und die Sitemap verwendeten jedoch den Host ohne www. Die neue Anwendung verwendet für Corporate durchgängig www und generiert Metadaten, strukturierte Daten, Sitemap und robots.txt je Host. India & Europe verwendet Englisch auf dem eigenen Host. Die anderen drei Auftritte bleiben deutsch.
 
 ## Recherchierte Vorbilder und Grenzen
 

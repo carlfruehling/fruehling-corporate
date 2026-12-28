@@ -1,12 +1,13 @@
 # Fruehling Corporate GmbH
 
-Eine Next.js-Anwendung für drei getrennte Zielgruppen. Der Server wählt anhand des Hostnamens den Auftritt. Die Startseite und die Navigation von Corporate enthalten keine Vertriebslinks. Die statischen Designstudien unter `prototypen/` sind kein Teil der App.
+Eine Next.js-Anwendung für vier getrennte Zielgruppen. Der Server wählt anhand des Hostnamens den Auftritt. Die Startseite und die Navigation von Corporate enthalten keine Vertriebslinks. Die statischen Designstudien unter `prototypen/` sind kein Teil der App.
 
 | Lokal bei Port 4210 | Vorgesehener Host | Inhalt |
 |---|---|---|
 | http://localhost:4210/ | www.fruehling-corporate.de | Persönliche Unternehmensnachfolge, Suchprofil, Ablauf und Fragen |
 | http://advisory.localhost:4210/ | advisory.fruehling-corporate.de | Operational Due Diligence und Verhandlungsberatung mit Downloads |
 | http://engineering.localhost:4210/ | engineering.fruehling-corporate.de | Nur Einstieg zum vorhandenen Produktions-Profit-Tool |
+| http://india.localhost:4210/ | india.fruehling-corporate.de | English · Industrievertretung, Markteintritt und M&A zwischen Indien und Europa |
 
 ## Lokal entwickeln
 
@@ -49,7 +50,7 @@ Kontakt und Playbook nutzen dieselbe begrenzte Formulargröße von 16 KiB, Honey
 ## Veröffentlichung und Rückweg
 
 1. Keine Veröffentlichung ohne Freigabe. DNS, Vercel, Weiterleitungen, produktive Tabellen und E-Mail-Konfiguration wurden nicht geändert. Die Arbeitskopie enthält keine neuen Abhängigkeiten.
-2. Vor dem Wechsel alle drei vorgesehenen Hosts demselben Projekt zuordnen und Zertifikate prüfen. Die bestehende Weiterleitung von der Stammdomain auf www beibehalten. Die externe Tool-Anwendung und die E-Mail-DNS-Einträge bleiben eigenständig.
+2. Vor dem Wechsel alle vier vorgesehenen Hosts demselben Projekt zuordnen und Zertifikate prüfen. Die bestehende Weiterleitung von der Stammdomain auf www beibehalten. Die externe Tool-Anwendung und die E-Mail-DNS-Einträge bleiben eigenständig.
 3. Alte Links /downloads und /tool auf die Zielhosts testen. Bis zur endgültigen Freigabe temporäre Weiterleitungen verwenden. Eine früher bereits im Browser zwischengespeicherte permanente /tool-Weiterleitung kann weiter nach /downloads führen. Die PDF-Altpfade führen zu den neuen Fassungen im Medienordner. Die Originale liegen unverändert unter archiv außerhalb des öffentlichen Dateibaums.
 4. Überprüfen, dass der tatsächliche Supabase-Stand zur SQL-Definition passt. Rechte und Row Level Security von inbound_leads gesondert kontrollieren. Die bestehende Schema-Datei allein belegt keine Zugriffsbeschränkung. Die RPC-Rolle, Löschprozesse, Empfänger und Verträge prüfen. Testversand an reale Empfänger nur nach gesonderter Erlaubnis.
 5. Individuelle Canonicals, Sitemap und robots.txt je Host sowie die bestehende Google-Verifizierungsdatei prüfen. In der Search Console die bisherige Startseite und die neue Advisory-Domain beobachten. Die bisherige Startseite war für Due Diligence ausgerichtet. Dort ist ein Sichtbarkeitsverlust möglich.

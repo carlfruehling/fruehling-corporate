@@ -15,12 +15,12 @@ export default async function Layout({
   return (
     <html
       className={manrope.variable + " " + newsreader.variable}
-      lang="de-DE"
+      lang={site === "india" ? "en" : "de-DE"}
       data-scroll-behavior="smooth"
     >
       <body className={site}>
         <a className="skip" href="#inhalt">
-          Zum Inhalt
+          {site === "india" ? "Skip to content" : "Zum Inhalt"}
         </a>
         <SiteHeader site={site} config={{ brand, nav }} />
         <main id="inhalt">{children}</main>

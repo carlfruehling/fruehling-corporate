@@ -1,6 +1,13 @@
 import { currentSite, pageMeta } from "@/lib/site";
 
-export function generateMetadata() {
+export async function generateMetadata() {
+  if ((await currentSite()) === "india")
+    return pageMeta(
+      "/datenschutz",
+      "Privacy notice",
+      "How Fruehling Corporate GmbH processes your information and how to exercise your rights.",
+      false,
+    );
   return pageMeta(
     "/datenschutz",
     "Datenschutzerklärung",
@@ -11,6 +18,85 @@ export function generateMetadata() {
 
 export default async function Privacy() {
   const site = await currentSite();
+  if (site === "india")
+    return (
+      <article className="document">
+        <h1>Privacy notice</h1>
+        <h2>Controller</h2>
+        <p>
+          Fruehling Corporate GmbH, Sülldorfer Landstraße 227a, 22589 Hamburg,
+          Germany, represented by Carl Frühling. Email{" "}
+          <a href="mailto:info@fruehling-corporate.de">
+            info@fruehling-corporate.de
+          </a>
+          .
+        </p>
+        <h2>Hosting and connection data</h2>
+        <p>
+          Vercel hosts this website. When you visit, technical data including
+          your IP address, the time of access, the requested URL and browser
+          information are processed. Our legitimate interests in delivering the
+          website and preventing abuse are the basis for processing under
+          Article 6(1)(f) GDPR.
+        </p>
+        <h2>Contact and email</h2>
+        <p>
+          We use your name, email address, topic, message and consent to respond
+          to your enquiry under Article 6(1)(a) GDPR. The form requires these
+          details. You can also call or email us.
+        </p>
+        <p>
+          For direct contact to prepare or perform a contract with you, Article
+          6(1)(b) GDPR applies. We handle other business correspondence on the
+          basis of our legitimate interest in responding to enquiries under
+          Article 6(1)(f) GDPR.
+        </p>
+        <h2>Recipients and processing</h2>
+        <p>
+          Resend delivers form messages. We record your details with the time
+          and source of your enquiry in a database hosted by Supabase. Spaceship
+          forwards incoming email to the mailbox used by management.
+        </p>
+        <p>
+          External service providers may process information outside the
+          European Economic Area, particularly in the United States. You can
+          request details of our providers and the applicable safeguards at the
+          address above.
+        </p>
+        <h2>Preventing abuse</h2>
+        <p>
+          We check a hidden form field and limit requests to prevent automated
+          submissions. We derive pseudonymous identifiers from IP and email
+          addresses. Counters apply for one hour and expire, with cleanup on
+          subsequent requests. The basis is Article 6(1)(f) GDPR.
+        </p>
+        <h2>Retention</h2>
+        <p>
+          We retain information as needed to handle your enquiry, prove consent,
+          meet statutory retention periods and pursue or defend claims. We
+          delete data once these purposes and obligations end.
+        </p>
+        <h2>Cookies and external content</h2>
+        <p>
+          We host fonts locally and use no marketing cookies or analytics tools.
+          There is no file upload facility.
+        </p>
+        <h2>Your rights</h2>
+        <p>
+          You may withdraw consent at any time without affecting the lawfulness
+          of earlier processing. Subject to applicable legal requirements, you
+          have rights of access, correction, erasure, restriction and data
+          portability.
+        </p>
+        <p>
+          You may object to processing based on legitimate interests for reasons
+          relating to your particular situation. Please use the address above.
+          You can lodge a complaint with a data protection authority, for
+          example the Hamburg Commissioner for Data Protection and Freedom of
+          Information.
+        </p>
+      </article>
+    );
   return (
     <article className="document">
       <h1>Datenschutzerklärung</h1>

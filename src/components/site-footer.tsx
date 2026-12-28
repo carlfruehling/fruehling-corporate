@@ -2,6 +2,7 @@ import Link from "next/link";
 import { sites, type Site } from "@/lib/navigation";
 
 export function SiteFooter({ site }: { site: Site }) {
+  const en = site === "india";
   return (
     <footer>
       <div className="wrap">
@@ -10,22 +11,22 @@ export function SiteFooter({ site }: { site: Site }) {
           <br />
           Sülldorfer Landstraße 227a · 22589 Hamburg
         </div>
-        <nav aria-label="Fußnavigation">
+        <nav aria-label={en ? "Footer navigation" : "Fußnavigation"}>
           {sites[site].nav.map(([title, url]) => (
             <Link prefetch={false} key={url} href={url}>
               {title}
             </Link>
           ))}
         </nav>
-        <nav aria-label="Rechtliches und Kontakt">
+        <nav aria-label={en ? "Legal and contact" : "Rechtliches und Kontakt"}>
           <Link prefetch={false} href="/contact">
-            Kontakt
+            {en ? "Contact" : "Kontakt"}
           </Link>
           <Link prefetch={false} href="/impressum">
-            Impressum
+            {en ? "Legal notice" : "Impressum"}
           </Link>
           <Link prefetch={false} href="/datenschutz">
-            Datenschutz
+            {en ? "Privacy" : "Datenschutz"}
           </Link>
         </nav>
       </div>

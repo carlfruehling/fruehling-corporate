@@ -1,6 +1,13 @@
-import { pageMeta } from "@/lib/site";
+import { currentSite, pageMeta } from "@/lib/site";
 
-export function generateMetadata() {
+export async function generateMetadata() {
+  if ((await currentSite()) === "india")
+    return pageMeta(
+      "/impressum",
+      "Legal notice",
+      "Company details and contact information for Fruehling Corporate GmbH in Hamburg.",
+      false,
+    );
   return pageMeta(
     "/impressum",
     "Impressum",
@@ -9,11 +16,14 @@ export function generateMetadata() {
   );
 }
 
-export default function Impressum() {
+export default async function Impressum() {
+  const en = (await currentSite()) === "india";
   return (
     <article className="document">
-      <h1>Impressum</h1>
-      <h2>Angaben gemäß § 5 DDG</h2>
+      <h1>{en ? "Legal notice" : "Impressum"}</h1>
+      <h2>
+        {en ? "Information under section 5 DDG" : "Angaben gemäß § 5 DDG"}
+      </h2>
       <p>
         Fruehling Corporate GmbH
         <br />
@@ -21,14 +31,14 @@ export default function Impressum() {
         <br />
         22589 Hamburg
         <br />
-        Deutschland
+        {en ? "Germany" : "Deutschland"}
       </p>
       <p>
-        Geschäftsführer Carl Frühling
+        {en ? "Managing Director" : "Geschäftsführer"} Carl Frühling
         <br />
-        Amtsgericht Hamburg · HRB 195704
+        {en ? "Hamburg Local Court" : "Amtsgericht Hamburg"} · HRB 195704
       </p>
-      <h2>Kontakt</h2>
+      <h2>{en ? "Contact" : "Kontakt"}</h2>
       <p>
         <a href="mailto:info@fruehling-corporate.de">
           info@fruehling-corporate.de
@@ -36,7 +46,11 @@ export default function Impressum() {
         <br />
         <a href="tel:+494094363116">+49 40 9436 3116</a>
       </p>
-      <h2>Verantwortlich für redaktionelle Inhalte nach § 18 Abs. 2 MStV</h2>
+      <h2>
+        {en
+          ? "Responsible for editorial content under section 18 (2) MStV"
+          : "Verantwortlich für redaktionelle Inhalte nach § 18 Abs. 2 MStV"}
+      </h2>
       <p>
         Carl Frühling
         <br />

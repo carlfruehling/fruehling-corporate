@@ -289,3 +289,38 @@ test("contact requires valid form and matching topic, handles Resend rejection",
   );
   assert.deepEqual([saved, sent], [2, 2]);
 });
+
+test("India mandates stay on the India host and use their own contact topics", () => {
+  const { siteFromHost, baseFor, selectedTopic, sites } = load(
+    "src/lib/navigation.ts",
+  );
+  assert.equal(siteFromHost("india.fruehling-corporate.de"), "india");
+  assert.equal(siteFromHost("INDIA.localhost:4210"), "india");
+  assert.equal(
+    siteFromHost("india.fruehling-corporate.de.example.org"),
+    "corporate",
+  );
+  assert.equal(
+    baseFor("india", "localhost:4210"),
+    "http://india.localhost:4210",
+  );
+  assert.equal(
+    baseFor("advisory", "india.localhost:4210"),
+    "http://advisory.localhost:4210",
+  );
+  for (const topic of [
+    "representation",
+    "entry",
+    "india",
+    "europe",
+    "sale",
+    "other",
+  ]) {
+    assert.equal(selectedTopic("india", topic), topic);
+    for (const host of ["corporate", "advisory", "engineering"]) {
+      assert.notEqual(selectedTopic(host, topic), topic);
+    }
+  }
+  assert.equal(selectedTopic("india", "pruefung"), "representation");
+  for (const [, url] of sites.india.nav) assert.match(url, /^\/(#|about)/);
+});

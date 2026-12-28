@@ -30,7 +30,7 @@ export async function pageMeta(
     alternates: { canonical: base + path },
     openGraph: {
       type: "website",
-      locale: "de_DE",
+      locale: key === "india" ? "en_GB" : "de_DE",
       siteName: name,
       title: fullTitle,
       description: intro,
