@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Designvergleich · Fruehling Corporate</title>
+<link href="stil.css" rel="stylesheet">
+<style>
+body{background:#eaece9;color:#162831;--side:3vw}
+main{padding:22px var(--side)}
+.top,.controls,.modes,.go{display:flex;align-items:center}
+.top{justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:clamp(32px,3vw,54px);letter-spacing:-.04em}
+.kicker{margin-bottom:13px;font-size:10px;color:#40505b}
+.controls{gap:16px;flex-wrap:wrap}
+.modes{border:1px solid #b5c1c4}
+button,select{font-size:14px;padding:10px 16px;font-weight:700}
+select{border:1px solid #b5c1c4;background:transparent}
+button[aria-pressed=true]{background:#132936;color:white}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.55vw}
+article{min-width:0}
+.go{gap:12px;padding:0 0 14px;font-size:clamp(15px,1.3vw,24px);letter-spacing:-.03em;font-weight:750}
+.go b{display:grid;place-items:center;background:var(--swatch);color:white;width:30px;height:30px;font:700 14px var(--sans)}
+.go span{margin-left:auto;font-size:22px}
+.go:hover{text-decoration:underline}
+.frame{height:clamp(355px,calc(100svh - 295px),57vw);position:relative;overflow:hidden;background:white;outline:1px solid #10283520}
+iframe{position:absolute;inset:0;border:0;transform-origin:top left;display:block}
+article p{margin:14px 0;font-size:14px;line-height:1.6;color:#364951}
+aside{font-size:13px;margin-top:8px;border-top:1px solid #b5c1c4;padding-top:13px}
+@media(max-width:880px){section{grid-template-columns:1fr;gap:25px}main{max-width:760px;margin:auto}.frame{height:68svh}.top{align-items:flex-start;flex-direction:column}.go{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<div><div class="kicker">Fruehling Corporate GmbH &nbsp; / &nbsp; Designstudie</div><h1>Drei Startseiten im Vergleich</h1></div>
+<div class="controls"><div class="modes" role="group" aria-label="Ansichtsbreite">
+<button aria-pressed="true" data-width="1360">Desktop</button><button aria-pressed="false" data-width="820">Tablet</button><button aria-pressed="false" data-width="390">Mobil</button></div>
+<select aria-label="Abschnitt vergleichen"><option value="start">Seitenanfang</option><option value="investments">Suchprofil</option><option value="advisory">Advisory</option><option value="engineering">Engineering</option><option value="profil">Über mich</option><option value="insights">Fachwissen</option><option value="kontakt">Kontakt</option></select>
+</div></div>
+<section aria-label="Vorschauen">
+<article style="--swatch:#0b2439"><a class="go" href="hafen.html" target="_blank" rel="noopener"><b>A</b>Hanseatisches Investmenthaus<span aria-hidden="true">↗</span></a>
+<div class="frame"><iframe title="Hanseatisches Investmenthaus" src="hafen.html"></iframe></div>
+<p>Die Gesellschaft steht im Vordergrund. Der Hafen verortet die Suche, das Käuferprofil folgt direkt nach dem Einstieg.</p></article>
+<article style="--swatch:#bc3610"><a class="go" href="werk.html" target="_blank" rel="noopener"><b>B</b>Moderne Industrie<span aria-hidden="true">↗</span></a>
+<div class="frame"><iframe title="Moderne Industrie" src="werk.html"></iframe></div>
+<p>Das Bauteil eröffnet den technischen Zugang. Drei direkte Einstiege führen zur Nachfolge, Beratung oder CAD-Anfrage.</p></article>
+<article style="--swatch:#143e32"><a class="go" href="inhaber.html" target="_blank" rel="noopener"><b>C</b>Persönliche Nachfolge<span aria-hidden="true">↗</span></a>
+<div class="frame"><iframe title="Persönliche Nachfolge" src="inhaber.html"></iframe></div>
+<p>Carl Frühling spricht Inhaber direkt an. Die Person und der Übergabeprozess stehen vor dem Dienstleistungsangebot.</p></article>
+</section>
+<aside>Jede Vorschau lässt sich einzeln scrollen. Der Titel öffnet die Seite in voller Größe. Über die Auswahl oben springen alle drei zum selben Thema. Die Entwürfe senden keine Daten.</aside>
+</main>
+<script>
+const frames = document.querySelectorAll('iframe');
+const modes = document.querySelectorAll('button');
+const picker = document.querySelector('select');
+let width = 1360;
+function resize() {
+  for (const frame of frames) {
+    const box = frame.parentElement;
+    const scale = Math.min(box.clientWidth / width, 1);
+    frame.style.width = width + 'px';
+    frame.style.height = Math.ceil(box.clientHeight / scale) + 'px';
+    frame.style.left = (box.clientWidth - width * scale) / 2 + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+  }
+}
+function jump() {
+  for (const frame of frames) {
+    frame.src = frame.getAttribute('src').split('#')[0] + '#' + picker.value;
+  }
+  window.scrollTo({top:0,behavior:'instant'});
+}
+picker.addEventListener('change', jump);
+modes.forEach(button => button.addEventListener('click', () => {
+  width = Number(button.dataset.width);
+  modes.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  resize();
+  jump();
+}));
+const observer = new ResizeObserver(resize);
+frames.forEach(f => observer.observe(f.parentElement));
+resize();
+</script>
+</body></html>
