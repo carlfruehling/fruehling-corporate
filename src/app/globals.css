@@ -8,9 +8,9 @@
   --serif: var(--newsreader), Georgia, serif;
   --mono: Consolas, monospace;
   --side: max(6.7vw, (100vw - 1440px)/2);
-  --ink: #0b2439;
+  --ink: #0f172a;
   --accent: #925f2b;
-  --light: #e9c38b;
+  --light: #ffca70;
   --paper: #fbfaf7;
   --wash: #efefeb;
   --heading: var(--serif);
@@ -135,8 +135,8 @@ footer .wrap {
   margin-right: auto;
   padding-top: 2px;
 }
-.brand svg {
-  color: var(--accent);
+.brand-icon {
+  height: auto;
   flex: none;
 }
 .brand small {
@@ -261,11 +261,11 @@ footer .wrap {
 /* Unternehmensnachfolge */
 body {
   --side: max(8vw, (100vw - 1360px)/2);
-  --ink: #143e32;
+  --ink: #0f172a;
   --paper: #f8f5ed;
   --wash: #ebe9de;
   --accent: #88512f;
-  --light: #efdbb5;
+  --light: #ffca70;
 }
 body .bar {
   border-bottom: 1px solid var(--line);
@@ -511,7 +511,7 @@ body .contact:hover {
   body .brand {
     font-size: 21px;
   }
-  .brand svg {
+  .brand-icon {
     width: 37px;
   }
   .bar nav {
@@ -597,9 +597,9 @@ body .contact:hover {
     gap: 7px;
     font-size: 18px;
   }
-  .brand svg {
+  .brand-icon {
     width: 31px;
-    height: 35px;
+    height: auto;
   }
   .bar .contact {
     font-size: 13px;
@@ -733,7 +733,7 @@ body .contact:hover {
   .engineering .brand {
     font-size: 16px;
   }
-  .brand svg {
+  .brand-icon {
     width: 26px;
   }
   .bar .contact {
@@ -754,9 +754,9 @@ body .contact:hover {
 }
 /* Domain-specific styling and shared content */
 body.advisory {
-  --ink: #0b2439;
+  --ink: #0f172a;
   --paper: #fbfaf7;
-  --light: #e9c38b;
+  --light: #ffca70;
   --wash: #efefeb;
   --accent: #875323;
 }

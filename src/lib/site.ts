@@ -44,6 +44,6 @@ export async function pageMeta(
       images: [picture],
     },
     robots: { index, follow: true },
-    icons: { icon: "/monogramm.svg" },
+    icons: { icon: "/favicon.svg" },
   };
 }

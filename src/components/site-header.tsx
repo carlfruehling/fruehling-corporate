@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -36,22 +37,14 @@ export function SiteHeader({
           onClick={() => setOpen(false)}
           aria-label={"Fruehling " + config.brand + " – Start"}
         >
-          <svg
-            width="41"
-            height="47"
-            viewBox="0 0 42 48"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.3"
-          >
-            <path d="M21 1 40 10v17Q40 38 21 47 2 38 2 27V10Z" />
-            <path
-              d="M11 13h20v5l-2-3H17v8h7l1-2v6l-1-2h-7v9l3 1h-9l2-2V15Z"
-              fill="currentColor"
-              stroke="none"
-            />
-          </svg>
+          <Image
+            className="brand-icon"
+            src="/favicon.svg"
+            unoptimized
+            width={41}
+            height={41}
+            alt=""
+          />
           <span>
             Fruehling <small>{config.brand}</small>
           </span>

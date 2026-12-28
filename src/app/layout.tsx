@@ -4,31 +4,7 @@ import { currentSite } from "@/lib/site";
 import { sites } from "@/lib/navigation";
 import "./globals.css";
 
-import localFont from "next/font/local";
-
-const manrope = localFont({
-  src: "../../public/medien/manrope-latin-wght-normal.woff2",
-  weight: "200 800",
-  variable: "--manrope",
-  display: "swap",
-});
-const newsreader = localFont({
-  src: [
-    {
-      path: "../../public/medien/newsreader-latin-wght-normal.woff2",
-      weight: "200 800",
-      style: "normal",
-    },
-    {
-      path: "../../public/medien/newsreader-latin-wght-italic.woff2",
-      weight: "200 800",
-      style: "italic",
-    },
-  ],
-  variable: "--newsreader",
-  display: "swap",
-  adjustFontFallback: "Times New Roman",
-});
+import { manrope, newsreader } from "@/lib/fonts";
 export default async function Layout({
   children,
 }: {

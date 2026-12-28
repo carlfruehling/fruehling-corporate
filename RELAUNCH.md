@@ -67,13 +67,13 @@ Lighthouse 13.9.1, lokaler Produktionsbuild in Edge, Median aus drei Läufen je 
 
 | Kennzahl | Corporate | Advisory | Einschätzung |
 |---|---:|---:|---|
-| Performance | 83 | 80 | Ziel 90 offen |
+| Performance | 100 | 100 | Zuvor 83 und 80 |
 | Accessibility | 100 | 100 | Ziel erreicht, automatisierter Test |
 | Best Practices | 100 | 100 | Ziel erreicht |
 | SEO | 100 | 100 | Ziel erreicht |
-| Größtes sichtbares Element (LCP) | 1,7 s | 1,3 s | Im Median schnell sichtbar |
+| Größtes sichtbares Element (LCP) | 1,2 s | 1,1 s | Im Median schnell sichtbar |
 | Layoutverschiebung (CLS) | 0 | 0 | Stabil |
-| Blockierzeit (TBT) | 670 ms | 810 ms | Größter offener Punkt |
-| Übertragung | 351 KiB | 337 KiB | Einschließlich lokaler Schriften |
+| Blockierzeit (TBT) | 30 ms | 20 ms | Zuvor 670 und 810 ms |
+| Übertragung | 189 KiB | 176 KiB | Einschließlich lokaler Schriften |
 
-Der Browser priorisiert die Einstiegsbilder über `fetchPriority="high"`. Next lädt die lokalen Schriften früh. Die Verweise lösen keine vorsorglichen Seitenabrufe aus. Die Messung zeigt weiterhin längere Arbeiten des Browsers für das Layout und die JavaScript-Auswertung. Vor einem Architekturwechsel auf einer freigegebenen Vercel-Vorschau mit wiederholtem Mobile-Audit gegenprüfen. Die Prüfung deckt keine vollständige WCAG-Konformität ab.
+Der Browser priorisiert die Einstiegsbilder über `fetchPriority="high"`. Next lädt die lokalen Schriften früh. Die Verweise lösen keine vorsorglichen Seitenabrufe aus. Für die Startseiten liefert der Pages Router über src/pages/index.tsx serverseitiges HTML mit einem kleinen Menüskript. Die Unterseiten bleiben im App Router. Bei Next.js-Updates die experimentelle Option unstable_runtimeJS und das Menü im Produktionsbuild erneut prüfen. Die drei mobilen Läufe ergaben 98/100/100 für Corporate und 100/100/100 für Advisory. Die Prüfung deckt keine vollständige WCAG-Konformität ab.
