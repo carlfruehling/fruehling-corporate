@@ -1,151 +1,87 @@
-import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
+import { Identity, Consent, Result } from "@/components/form-fields";
+import { currentSite, pageMeta } from "@/lib/site";
+import { selectedTopic, sites, topics } from "@/lib/navigation";
 
-type ContactPageProps = {
-  searchParams?: Promise<{ status?: string }> | { status?: string };
-};
-
-export const metadata: Metadata = {
-  title: "Kontakt | Anfrage zur Due Diligence Beratung",
-  description:
-    "Kontakt für unverbindliche Anfragen zu Operational Due Diligence, Unternehmensanalyse und Transaktionsbegleitung im Mittelstand.",
-  keywords: [
-    "Due Diligence Kontakt",
-    "Unternehmensanalyse Anfrage",
-    "M&A Beratung Kontakt",
-    "Due Diligence Beratung Hamburg",
-    "Unternehmensnachfolger",
-    "Investor",
-    "Unternehmenskäufer"
+const copy = {
+  corporate: [
+    "Vertraulich sprechen",
+    "Für ein erstes Gespräch genügen Branche, Region und Ihre Vorstellung vom Zeitpunkt der Übergabe. Sie können den Betrieb zunächst anonym beschreiben.",
   ],
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title: "Kontakt | Anfrage zur Due Diligence Beratung",
-    description:
-      "Kontakt für unverbindliche Anfragen zu Operational Due Diligence, Unternehmensanalyse und Transaktionsbegleitung im Mittelstand.",
-    url: "https://fruehling-corporate.de/contact",
-  },
+  advisory: [
+    "Ihr Projekt besprechen",
+    "Geht es um die Prüfung eines Betriebs oder eine Kundenverhandlung? Schildern Sie kurz die Aufgabe und Ihren Zeitrahmen.",
+  ],
+  engineering: [
+    "Frage zum Tool",
+    "Bitte beschreiben Sie Ihre Frage zur Auftragskalkulation ohne vertrauliche Daten.",
+  ],
 };
 
-export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const params = await Promise.resolve(searchParams);
+export async function generateMetadata() {
+  const [title, description] = copy[await currentSite()];
+  return pageMeta("/contact", title, description);
+}
 
-  const status = params?.status;
-
+type Params = Promise<{ anliegen?: string; status?: string }>;
+export default async function Contact({
+  searchParams,
+}: {
+  searchParams: Params;
+}) {
+  const site = await currentSite();
+  const { anliegen, status } = await searchParams;
+  const [title, intro] = copy[site];
   return (
-    <div className="space-y-8">
-      <header className="space-y-3">
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-          Kontakt
-        </h1>
-        <p className="max-w-3xl leading-8 text-muted-foreground">
-          Nutzen Sie das Formular für eine unverbindliche Anfrage.
+    <section className="wrap columns block">
+      <div className="copy">
+        <span className="kicker">Kontakt · Carl Frühling</span>
+        <h1 className="section-title">{title}</h1>
+        <p>{intro}</p>
+        <p>
+          Ihre Nachricht erreicht mich persönlich. Bitte übermitteln Sie keine
+          vertraulichen Unterlagen über dieses Formular.
         </p>
-      </header>
-
-      {status === "sent" && (
-        <p className="max-w-2xl rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-          Vielen Dank. Ihre Anfrage wurde erfolgreich versendet.
+        <p>
+          <a href="mailto:cfr@fruehling-corporate.de">
+            cfr@fruehling-corporate.de
+          </a>
+          <br />
+          <a href="tel:+494094363116">+49 40 9436 3116</a>
         </p>
-      )}
-
-      {status === "validation-error" && (
-        <p className="max-w-2xl rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die
-          Datenschutzerklärung.
-        </p>
-      )}
-
-      {(status === "config-error" || status === "send-error") && (
-        <p className="max-w-2xl rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
-          Der Versand war aktuell nicht möglich. Bitte schreiben Sie uns direkt
-          per E-Mail an cfruehling@live.de.
-        </p>
-      )}
-
-      <form
-        method="post"
-        action="/api/contact"
-        className="max-w-2xl space-y-5 rounded-xl border border-border bg-surface p-7"
-      >
-        <div className="hidden" aria-hidden="true">
-          <label htmlFor="companyWebsite">Bitte leer lassen</label>
-          <input
-            id="companyWebsite"
-            name="companyWebsite"
-            type="text"
-            autoComplete="off"
-            tabIndex={-1}
-            defaultValue=""
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label htmlFor="name" className="text-sm font-medium text-foreground">
-            Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            className="w-full rounded-md border border-border bg-white px-3 py-2.5 text-sm outline-none ring-accent transition focus:ring-2"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label htmlFor="email" className="text-sm font-medium text-foreground">
-            E-Mail
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            className="w-full rounded-md border border-border bg-white px-3 py-2.5 text-sm outline-none ring-accent transition focus:ring-2"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label
-            htmlFor="message"
-            className="text-sm font-medium text-foreground"
-          >
-            Nachricht
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows={6}
-            required
-            className="w-full rounded-md border border-border bg-white px-3 py-2.5 text-sm outline-none ring-accent transition focus:ring-2"
-          />
-        </div>
-
-        <label className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
-          <input
-            name="privacyAccepted"
-            type="checkbox"
-            required
-            className="mt-1 h-4 w-4 rounded border-border"
-          />
-          <span>
-            Ich stimme der{" "}
-            <a href="/datenschutz" className="underline hover:text-foreground" target="_blank" rel="noopener noreferrer">
-              Datenschutzerklärung
-            </a>{" "}
-            zu.
-          </span>
-        </label>
-
-        <button
-          type="submit"
-          className="inline-flex items-center rounded-md bg-accent px-5 py-3 text-sm font-medium text-white! transition hover:bg-accent-strong"
-        >
-          Anfrage senden
-        </button>
-      </form>
-    </div>
+      </div>
+      <div id="anfrage">
+        <Result status={status} />
+        {status !== "sent" && (
+          <form method="post" action="/api/contact" className="fields">
+            <label>
+              Ihr Anliegen
+              <select name="topic" defaultValue={selectedTopic(site, anliegen)}>
+                {sites[site].topics.map((key) => (
+                  <option key={key} value={key}>
+                    {topics[key]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Identity />
+            <label>
+              Nachricht
+              <textarea
+                name="message"
+                rows={6}
+                required
+                minLength={5}
+                maxLength={4000}
+              />
+            </label>
+            <Consent />
+            <button className="button" type="submit">
+              Anfrage senden <ArrowRight size={20} aria-hidden="true" />
+            </button>
+          </form>
+        )}
+      </div>
+    </section>
   );
 }

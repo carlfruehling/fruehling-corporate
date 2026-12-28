@@ -1,5 +1,6 @@
-import { permanentRedirect } from "next/navigation";
+import { redirect } from "next/navigation";
+import { siteURL } from "@/lib/site";
 
-export default function ToolPage() {
-  permanentRedirect("/downloads");
+export default async function ToolPage() {
+  redirect((await siteURL("engineering")) + "/");
 }
