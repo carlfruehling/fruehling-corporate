@@ -18,7 +18,7 @@ export function Advisory() {
           <h1>
             Wie erreichen Sie
             <br />
-            Industriekunden?
+            <em>Industriekunden?</em>
           </h1>
           <p>
             Ich bin Carl Frühling. Ich unterstütze Technologieanbieter im

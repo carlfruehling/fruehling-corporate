@@ -1223,12 +1223,12 @@ body.india {
   }
 }
 
-/* Corporate typography */
-body.corporate {
+/* Corporate and Advisory typography */
+body:is(.corporate, .advisory) {
   --heading: var(--serif);
   font-weight: 500;
 }
-.corporate
+:is(.corporate, .advisory)
   :is(
     .letter figcaption,
     .letter figcaption span,
@@ -1245,44 +1245,75 @@ body.corporate {
   font-weight: 500;
   font-style: normal;
 }
-.corporate .brand,
-.corporate :is(h1, h2, h3) {
+:is(.corporate, .advisory) .brand,
+:is(.corporate, .advisory) :is(h1, h2, h3) {
   font-family: var(--heading);
   font-weight: 500;
 }
-.corporate .brand {
+:is(.corporate, .advisory) .brand {
   white-space: nowrap;
 }
-.corporate .brand small {
+:is(.corporate, .advisory) .brand small {
   display: inline;
   font: inherit;
   letter-spacing: inherit;
   margin-top: 0;
 }
-.corporate :is(h1, h2) em {
+:is(.corporate, .advisory) :is(h1, h2) em {
   font: inherit;
   font-style: italic;
 }
-.corporate h3 {
+:is(.corporate, .advisory) h3 {
   font-size: clamp(22px, 1.7vw, 28px);
   line-height: 1.2;
 }
-.corporate .letter h1 {
+:is(.corporate, .advisory) .letter h1 {
   font-size: clamp(42px, 5.3vw, 88px);
   line-height: 1.1;
 }
-.corporate h2 {
+:is(.corporate, .advisory) h2 {
   line-height: 1.16;
 }
-.corporate .letter figcaption {
+:is(.corporate, .advisory) .letter figcaption {
   flex-wrap: wrap;
   font-size: clamp(17px, 1.45vw, 22px);
 }
-.corporate .kicker {
+:is(.corporate, .advisory) .kicker {
   letter-spacing: 0.08em;
 }
 @media (max-width: 740px) {
-  .corporate .letter h1 {
+  :is(.corporate, .advisory) .letter h1 {
     font-size: clamp(36px, 10vw, 62px);
+  }
+}
+
+.document {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.document aside {
+  padding: 24px;
+  margin-block: 36px;
+}
+.document aside h2 {
+  margin-top: 0;
+}
+.document aside p:last-child {
+  margin-bottom: 0;
+}
+.advisory .scene h1 em {
+  color: var(--light);
+}
+@media (min-width: 941px) and (max-width: 1220px) {
+  .advisory .bar,
+  .advisory .bar nav {
+    gap: 14px;
+  }
+  .advisory .bar nav a,
+  .advisory .bar .contact {
+    font-size: 13px;
+  }
+  .advisory .brand {
+    font-size: 21px;
   }
 }

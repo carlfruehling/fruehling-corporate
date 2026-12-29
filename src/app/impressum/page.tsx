@@ -27,6 +27,10 @@ export default async function Impressum() {
       <p>
         Fruehling Corporate GmbH
         <br />
+        {en
+          ? "Registered office in Hamburg, Germany"
+          : "Sitz der Gesellschaft in Hamburg, Deutschland"}
+        <br />
         Sülldorfer Landstraße 227a
         <br />
         22589 Hamburg
@@ -58,6 +62,25 @@ export default async function Impressum() {
         <br />
         22589 Hamburg
       </p>
+      {en ? (
+        <>
+          <h2>Consumer dispute resolution</h2>
+          <p>
+            Fruehling Corporate GmbH is neither willing nor obliged to
+            participate in dispute resolution proceedings before a consumer
+            arbitration body.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>Verbraucherstreitbeilegung</h2>
+          <p>
+            Die Fruehling Corporate GmbH ist weder bereit noch verpflichtet, an
+            Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
+            teilzunehmen.
+          </p>
+        </>
+      )}
     </article>
   );
 }
