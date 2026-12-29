@@ -10,7 +10,7 @@ const copy = {
   ],
   advisory: [
     "Ihr Projekt besprechen",
-    "Geht es um die Prüfung eines Betriebs oder eine Kundenverhandlung? Schildern Sie kurz die Aufgabe und Ihren Zeitrahmen.",
+    "Geht es um Industrievertrieb, eine Werksprüfung oder eine Kundenverhandlung? Schildern Sie kurz die Aufgabe und Ihren Zeitrahmen.",
   ],
   india: [
     "Discuss your project",
