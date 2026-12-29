@@ -1,151 +1,98 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { Action, Facts, Invitation } from "@/components/content";
+import { currentSite, pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Über Carl Frühling | Unternehmensnachfolge & Operational Due Diligence",
-  description:
-    "Carl Frühling: Unternehmensnachfolger und Experte für Operational Due Diligence von mittelständischen Unternehmen.",
-  keywords: [
-    "Carl Frühling",
-    "Operational Due Diligence Experte",
-    "Due Diligence Berater Hamburg",
-    "Mittelstand Beratung",
-    "Unternehmensnachfolger",
-    "MBI",
-    "Management-Buy-In"
-  ],
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: "Über Carl Frühling | Unternehmensnachfolge & Operational Due Diligence",
-    description:
-      "Carl Frühling: Unternehmensnachfolger und Experte für Operational Due Diligence von mittelständischen Unternehmen.",
-    url: "https://fruehling-corporate.de/about",
-  },
-};
+export async function generateMetadata() {
+  const personal = (await currentSite()) === "corporate";
+  return pageMeta(
+    "/about",
+    "Carl Frühling · Maschinenbauingenieur und Unternehmer",
+    personal
+      ? "Der persönliche Nachfolger hinter der Fruehling Corporate GmbH in Hamburg. Lernen Sie Carl Frühling und seine Erfahrung in der Werkleitung kennen."
+      : "Vom Produktionsstandort in Pune zur globalen Kundenverantwortung. Carl Frühlings Erfahrung als Werkleiter und Verhandlungsführer.",
+  );
+}
 
-export default function AboutPage() {
+export default async function About() {
+  const site = await currentSite();
+  const personal = site === "corporate";
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(320px,440px)_1fr] lg:items-start">
-      <aside className="lg:sticky lg:top-8">
-        <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
-          <Image
-            src="/Carl-Fruehling.jpg"
-            alt="Carl Frühling"
-            width={880}
-            height={1200}
-            className="h-auto w-full object-cover object-top"
-            priority
+    <>
+      <section className="wrap block bio">
+        <Image
+          src="/medien/carl.webp"
+          alt="Carl Frühling"
+          loading="eager"
+          fetchPriority="high"
+          width={960}
+          height={1443}
+          sizes="(max-width:740px) 88vw, 34vw"
+        />
+        <div>
+          <span className="kicker">Geschäftsführender Gesellschafter</span>
+          <h1 className="section-title">Carl Frühling</h1>
+          <p>
+            Ich bin Maschinenbauingenieur und lebe in Hamburg. Meine beruflichen
+            Stationen bei Erhardt+Leimer, Siemens, Kearney und Webasto haben mir
+            ganz unterschiedliche Perspektiven auf industrielle Unternehmen
+            eröffnet.
+          </p>
+          <p>
+            {personal
+              ? "Als Werkleiter habe ich gelernt, wie sehr ein Standort vom Erfahrungswissen seiner Mitarbeiter lebt. Wer einen Betrieb fortführt, sollte zuerst verstehen, was seine Mitarbeiter und Kunden an ihm schätzen."
+              : "Als Werkleiter musste ich wissen, welche Stückzahlen eine Linie verlässlich schafft. In Gesprächen mit Automobilherstellern musste ich erklären, was eine Änderung der Abrufmengen für die Kosten je Teil bedeutet. Diese beiden Perspektiven bringe ich in Ihre Entscheidung ein."}
+          </p>
+          <Action secondary href={personal ? "/#suchprofil" : "/#pruefung"}>
+            {personal ? "Mein Suchprofil" : "Meine Leistungen"}
+          </Action>
+        </div>
+      </section>
+      <section className="block tint">
+        <div className="wrap columns">
+          <div>
+            <span className="kicker">Persönlicher Werdegang</span>
+            <h2>Technik, Menschen und Zahlen.</h2>
+            <p>
+              Die Zahlen beschreiben meine damalige Verantwortung bei Webasto.
+              Ende 2025 habe ich in Hamburg die Fruehling Corporate GmbH
+              gegründet.
+            </p>
+          </div>
+          <Facts
+            rows={[
+              [
+                "Ausbildung",
+                "Maschinenbau an der Technischen Universität München, Masterarbeit am Massachusetts Institute of Technology (MIT)",
+              ],
+              [
+                "Vorstand",
+                "Executive to the Management Board bei Webasto. Einblick in die Entscheidungen einer internationalen Unternehmensgruppe.",
+              ],
+              [
+                "Werkleitung",
+                "Plant Director in Pune, Indien. Aufbau des Standorts von rund 60 auf über 300 Beschäftigte und Verantwortung für mehr als 34 Mio. Euro Jahresumsatz.",
+              ],
+              [
+                "Vertrieb",
+                "Director Global Account Management Roof Volume. Weltweite Kundenverantwortung für ein jährliches Geschäftsvolumen von über 400 Mio. Euro und Verhandlungen mit internationalen Automobilherstellern.",
+              ],
+            ]}
           />
         </div>
-      </aside>
-
-      <div className="space-y-6">
-        <header className="space-y-3 border-l-4 border-accent pl-6 sm:pl-8">
-          <p className="text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
-            Ihr Partner
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Carl O. R. Frühling, M.Sc. (TUM)
-          </h1>
-        </header>
-
-        <section className="rounded-xl border border-border bg-surface p-7 sm:p-8 space-y-4">
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Hintergrund
-        </h2>
-        <ul className="max-w-3xl list-disc space-y-2 pl-6 leading-8 text-muted-foreground marker:text-accent">
-          <li>Masterstudium des Maschinenbau & Managements an der Technischen Universität München</li>
-          <li>Plant Director eines Tier-1-Automobilzulieferers (P&L Verantwortung für 34 Mio. € Umsatz, &gt;300 Mitarbeitende, &gt;30 % p. a. Wachstum)</li>
-          <li>Director Global Account Management (&gt;400 Mio. EUR Umsatzverantwortung, Verhandlungsführung für 10% Preiserhöhung & Zussatzzahlungen, internationales Sales Team)</li>
-          <li>Mehrjährige Verantwortung auf Geschäftsleitungs-, Werk- und Kundenebene</li>
-        </ul>
-        </section>
-
-        <section className="rounded-xl border border-border bg-surface p-7 sm:p-8 space-y-4">
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Unternehmensnachfolge
-        </h2>
-        <ul className="max-w-3xl list-disc space-y-2 pl-6 leading-8 text-muted-foreground marker:text-accent">
-          <li>Altersnachfolge in einem gesunden industrienahen KMU gesucht</li>
-          <li>Übernahme der Geschäftsführung angestrebt (Management-Buy-In)</li>
-          <li>Einarbeitung von 6-12 Monaten durch Übergeber gewünscht</li>
-          <li>Eigenkapital zur Finanzierung in ausreichender Höhe vorhanden</li>
-        </ul>
-          <Link
-            href="/contact"
-            className="font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground transition"
-          >
-            Nehmen Sie Kontakt auf.
-          </Link>
-        </section>
-
-        <section className="rounded-xl border border-border bg-surface p-7 sm:p-8 space-y-4">
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Beratungsangebote
-        </h2>
-        <ul className="max-w-3xl list-disc space-y-2 pl-6 leading-8 text-muted-foreground marker:text-accent">
-          <li>
-            Operational Due Diligence: Identifikation operativer Risiken, Bewertung der Skalierbarkeit von Organisation,
-            Prozessen und Kapazitäten, Quantifizierung von Value-Creation-Potenzialen
-          </li>
-          <li>
-            Externe Verhandlungsführung / Commercial Consulting: Strategische Begleitung von OEM- und
-            Key-Account-Verhandlungen, Optimierung von Margen, Risikomanagement und Prozesssteuerung in der Serienfertigung
-          </li>
-        </ul>
-        </section>
-
-        <section className="rounded-xl border border-border bg-surface p-7 sm:p-8 space-y-4">
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Arbeitsweise
-        </h2>
-        <ul className="max-w-3xl list-disc space-y-2 pl-6 leading-8 text-muted-foreground marker:text-accent">
-          <li>Operativ fundiert, KPI-gestützt, kurze Entscheidungsgrundlagen</li>
-          <li>Fokus auf umsetzbare Maßnahmen und wirtschaftliche Wirkung</li>
-          <li>Kombination von strategischer Analyse, operativer Umsetzung und Verhandlungssteuerung</li>
-        </ul>
-        </section>
-
-        <section className="rounded-xl border border-border bg-surface p-7 sm:p-8 space-y-4">
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Beratungsergebnisse
-        </h2>
-        <ul className="max-w-3xl list-disc space-y-2 pl-6 leading-8 text-muted-foreground marker:text-accent">
-          <li>Belastbare Entscheidungsgrundlagen für Investitionen und Transaktionen</li>
-          <li>Identifizierte Risiken, Engpässe und operative Red Flags</li>
-          <li>Quantifizierte Effizienz-, Kosten- und Margenpotenziale (typ. 10-30 %)</li>
-          <li>Verbesserte Verhandlungsergebnisse bei OEMs und Key Accounts</li>
-        </ul>
-        </section>
-
-        <section className="rounded-xl border border-border bg-surface p-7 sm:p-8 space-y-4">
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Verfügbarkeit für Beratung
-        </h2>
-        <ul className="max-w-3xl list-disc space-y-2 pl-6 leading-8 text-muted-foreground marker:text-accent">
-          <li>Stunden- oder tageweise, remote oder vor Ort</li>
-          <li>Industrie-, Produktions- und Automotive-Unternehmen sowie mittelständische Transaktionsziele</li>
-        </ul>
-        </section>
-
-        <section className="rounded-xl border border-border bg-surface p-7 sm:p-8 space-y-4">
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Kontakt
-        </h2>
-        <p className="max-w-3xl leading-8 text-muted-foreground">
-          Sie möchten mehr erfahren oder haben eine konkrete Anfrage?{" "}
-          <Link
-            href="/contact"
-            className="font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground transition"
-          >
-            <br/>Nehmen Sie Kontakt auf.
-          </Link>
-        </p>
-        </section>
-      </div>
-    </div>
+      </section>
+      <Invitation
+        title={
+          personal
+            ? "Wie stellen Sie sich die Übergabe vor?"
+            : "Wobei darf ich Sie unterstützen?"
+        }
+        text={
+          personal
+            ? "Erzählen Sie mir, was Ihnen für die Zukunft Ihres Betriebs wichtig ist. Sie erreichen mich direkt und vertraulich."
+            : "Nennen Sie mir kurz das Thema und den Zeitpunkt, bis zu dem Sie eine Entscheidung treffen müssen."
+        }
+        action="Gespräch vereinbaren"
+      />
+    </>
   );
 }
