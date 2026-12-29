@@ -96,8 +96,9 @@ export function Succession() {
           Automobilindustrie.
         </p>
         <p>
-          Heute suche ich mit meiner eigenen Gesellschaft einen Betrieb, in dem
-          ich langfristig als Unternehmer vor Ort Verantwortung tragen kann.
+          Heute vertrete ich den indischen Automobilzulieferer Rane Group in
+          ganz Europa. Mit der Fruehling Corporate GmbH suche ich einen Betrieb,
+          den ich langfristig als Unternehmer vor Ort führen möchte.
         </p>
         <Action href="/about" secondary>
           Mein persönlicher Hintergrund

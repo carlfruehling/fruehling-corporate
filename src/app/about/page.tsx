@@ -53,6 +53,12 @@ export default async function About() {
               ? "Als Werkleiter habe ich gelernt, wie sehr ein Standort vom Erfahrungswissen seiner Mitarbeiter lebt. Wer einen Betrieb fortführt, sollte zuerst verstehen, was seine Mitarbeiter und Kunden an ihm schätzen."
               : "Als Werkleiter musste ich wissen, welche Stückzahlen eine Linie verlässlich schafft. In Gesprächen mit Automobilherstellern musste ich erklären, was eine Änderung der Abrufmengen für die Kosten je Teil bedeutet. Diese beiden Perspektiven bringe ich in Ihre Entscheidung ein."}
           </p>
+          {personal && (
+            <p>
+              Heute vertrete ich den indischen Automobilzulieferer Rane Group in
+              ganz Europa.
+            </p>
+          )}
           <Action secondary href={personal ? "/#suchprofil" : "/#pruefung"}>
             {personal ? "Mein Suchprofil" : "Meine Leistungen"}
           </Action>
@@ -76,8 +82,8 @@ export default async function About() {
                 "Maschinenbau an der Technischen Universität München, Masterarbeit am Massachusetts Institute of Technology (MIT)",
               ],
               [
-                "Vorstand",
-                "Executive to the Management Board bei Webasto. Einblick in die Entscheidungen einer internationalen Unternehmensgruppe.",
+                "Assistenz",
+                "Als Executive Assistant unterstützte ich den Vorstand von Webasto.",
               ],
               [
                 "Werkleitung",
