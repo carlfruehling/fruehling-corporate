@@ -1250,7 +1250,11 @@ body.corporate {
   font-family: var(--heading);
   font-weight: 500;
 }
+.corporate .brand {
+  white-space: nowrap;
+}
 .corporate .brand small {
+  display: inline;
   font: inherit;
   letter-spacing: inherit;
   margin-top: 0;
