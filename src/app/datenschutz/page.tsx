@@ -1,6 +1,6 @@
 import { currentSite, pageMeta } from "@/lib/site";
 
-export function generateMetadata() {
+export async function generateMetadata() {
   return pageMeta(
     "/datenschutz",
     "Datenschutzerklärung",
@@ -8,110 +8,187 @@ export function generateMetadata() {
     false,
   );
 }
-
 export default async function Privacy() {
   const site = await currentSite();
+
   return (
     <article className="document">
       <h1>Datenschutzerklärung</h1>
-      <h2>Verantwortlicher</h2>
+      <h2>Verantwortlicher und Kontakt</h2>
       <p>
         Fruehling Corporate GmbH, Sülldorfer Landstraße 227a, 22589 Hamburg,
-        vertreten durch Carl Frühling. E-Mail{" "}
+        Deutschland, vertreten durch Geschäftsführer Carl Frühling.
+        <br />
         <a href="mailto:info@fruehling-corporate.de">
           info@fruehling-corporate.de
-        </a>
-        .
+        </a>{" "}
+        · <a href="tel:+494094363116">+49 40 9436 3116</a>
       </p>
-      <h2>Hosting und Verbindungsdaten</h2>
-      <p>
-        Vercel stellt diese Website bereit. Beim Seitenaufruf werden technisch
-        erforderliche Verbindungsdaten wie IP-Adresse, Zeitpunkt, angeforderte
-        URL und Browserinformationen verarbeitet. Die Auslieferung der Website
-        und die Abwehr von Missbrauch liegen in unserem berechtigten Interesse
-        gemäß Art. 6 Abs. 1 lit. f DSGVO.
-      </p>
-      <h2>Kontakt und E-Mail</h2>
-      <p>
-        Das Kontaktformular verarbeitet Name, E-Mail-Adresse, Anliegen,
-        Nachricht und Ihre Einwilligung zur Bearbeitung Ihrer Anfrage.
-        Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO. Ohne die erforderlichen
-        Angaben ist die Nutzung des Formulars nicht möglich. Alternativ
-        erreichen Sie uns telefonisch oder per E-Mail.
-      </p>
-      <p>
-        Bei direktem Kontakt zur Vorbereitung oder Durchführung eines Vertrags
-        mit Ihnen gilt Art. 6 Abs. 1 lit. b DSGVO. Sonstige geschäftliche
-        Korrespondenz bearbeiten wir auf Grundlage unseres berechtigten
-        Interesses an der Beantwortung von Anfragen gemäß Art. 6 Abs. 1 lit. f
-        DSGVO.
-      </p>
-      {site === "advisory" && (
-        <>
-          <h2>Anforderung des Playbooks</h2>
+      <>
+        <h2>Besuch unserer Website</h2>
+        <p>
+          Unser Hostinganbieter Vercel verarbeitet beim Abruf insbesondere Ihre
+          IP-Adresse, Zeitpunkt, angeforderte Adresse, Browser- und
+          Geräteinformationen sowie den Antwortstatus. Diese Daten sind für die
+          Auslieferung, Fehleranalyse und Abwehr von Angriffen erforderlich.
+          Darin liegt unser berechtigtes Interesse nach Art. 6 Abs. 1 Buchst. f
+          DSGVO. Verbindungsdaten fallen für die Dauer des Abrufs an. Bei
+          Störungen oder Angriffen richtet sich die weitere Aufbewahrung von
+          Protokollen nach der erforderlichen Dauer der Aufklärung und
+          Beweissicherung.
+        </p>
+        <h2>Cookies und externe Inhalte</h2>
+        <p>
+          Wir laden Schriften und Bilder von dieser Website. Wir setzen hier
+          keine Werbe- oder Analyse-Cookies ein und erstellen keine
+          Nutzungsprofile. Soweit ein Zugriff auf Ihr Endgerät für die
+          ausdrücklich gewünschte Bereitstellung des Dienstes unbedingt
+          erforderlich ist, richtet er sich nach § 25 Abs. 2 Nr. 2 TDDDG.
+        </p>
+        {site === "advisory" && (
           <p>
-            Für die Zusendung verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse
-            und Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO. Angaben zu
-            Unternehmen und Telefon sind freiwillig. Es erfolgt keine
-            automatische Anmeldung zu einem Newsletter.
+            Der LinkedIn-Beitrag ist als externer Link eingebunden. Erst wenn
+            Sie den Link öffnen, ruft Ihr Browser die Seite von LinkedIn ab.
+            Dabei erhält der Anbieter insbesondere Ihre IP-Adresse und
+            Browserdaten. Bei einer bestehenden Anmeldung kann LinkedIn den
+            Besuch Ihrem Konto zuordnen. Weitere Informationen enthält die{" "}
+            <a href="https://www.linkedin.com/legal/privacy-policy">
+              Datenschutzrichtlinie von LinkedIn
+            </a>
+            .
           </p>
-        </>
-      )}
-      <h2>Empfänger und Verarbeitung</h2>
-      <p>
-        Für den Versand der Formularnachrichten setzen wir Resend ein. Die
-        Angaben aus dem Formular werden mit Zeitpunkt und Herkunft in einer bei
-        Supabase betriebenen Datenbank dokumentiert. Eingehende E-Mails werden
-        über Spaceship an das von der Geschäftsführung genutzte Postfach
-        weitergeleitet.
-      </p>
-      <p>
-        Beim Einsatz externer Dienstleister kann es zur Verarbeitung außerhalb
-        des Europäischen Wirtschaftsraums, insbesondere in den USA, kommen.
-        Informationen zu den eingesetzten Dienstleistern und den jeweils
-        anwendbaren Garantien können Sie über die oben genannte Adresse
-        anfordern.
-      </p>
-      <h2>Schutz vor Missbrauch</h2>
-      <p>
-        Zur Vermeidung automatisierter Einsendungen prüfen wir ein verborgenes
-        Formularfeld und begrenzen die Anzahl der Anfragen. Dazu werden aus
-        IP-Adresse und E-Mail-Adresse pseudonymisierte Kennungen gebildet. Die
-        Zähler gelten jeweils für eine Stunde und werden nach Ablauf bei
-        nachfolgenden Anfragen bereinigt. Rechtsgrundlage ist Art. 6 Abs. 1 lit.
-        f DSGVO.
-      </p>
-      <h2>Speicherdauer</h2>
-      <p>
-        Maßgeblich sind die Dauer der Bearbeitung, der erforderliche Nachweis
-        der Einwilligung sowie gesetzliche Aufbewahrungsfristen und die
-        Geltendmachung oder Abwehr von Ansprüchen. Entfallen diese Zwecke und
-        Pflichten, sind die Daten zu löschen.
-      </p>
-      <h2>Cookies und externe Inhalte</h2>
-      <p>
-        Die Website bindet Schriftarten lokal ein und verwendet keine
-        Marketing-Cookies oder Analysewerkzeuge. Ein Dateiupload ist nicht
-        vorgesehen.
-      </p>
-      <h2>Ihre Rechte</h2>
-      <p>
-        Sie können eine Einwilligung jederzeit mit Wirkung für die Zukunft
-        widerrufen. Die Rechtmäßigkeit der vorherigen Verarbeitung bleibt
-        unberührt. Sie haben nach Maßgabe der gesetzlichen Voraussetzungen
-        Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der
-        Verarbeitung und Datenübertragbarkeit.
-      </p>
-      <p>
-        Sie können einer Verarbeitung auf Grundlage berechtigter Interessen aus
-        Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben.
-        Wenden Sie sich dafür an die oben genannte Adresse.
-      </p>
-      <p>
-        Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren,
-        beispielsweise beim Hamburgischen Beauftragten für Datenschutz und
-        Informationsfreiheit.
-      </p>
+        )}
+
+        <h2>Kontaktformular</h2>
+        <p>
+          Wir verwenden Ihren Namen, Ihre E-Mail-Adresse, das gewählte Anliegen
+          und Ihre Nachricht, um Ihre Anfrage zuzuordnen und zu beantworten. Mit
+          dem Absenden dokumentieren wir auch Ihre Einwilligung, den Zeitpunkt
+          und den Ursprung der Anfrage. Grundlage ist Art. 6 Abs. 1 Buchst. a
+          DSGVO. Die Angaben sind freiwillig. Ohne die Pflichtangaben und Ihre
+          Einwilligung können wir das Formular nicht verarbeiten. Sie können uns
+          auch direkt anrufen oder eine E-Mail schreiben.
+        </p>
+        {site === "advisory" && (
+          <>
+            <h2>Leitfaden und Playbook</h2>
+            <p>
+              Für den direkten PDF-Abruf des Leitfadens benötigen Sie kein
+              Formular. Dabei entstehen die oben genannten Verbindungsdaten.
+              Wenn Sie das Playbook per E-Mail anfordern, verwenden wir auf
+              Grundlage Ihrer Einwilligung Ihren Namen und Ihre E-Mail-Adresse
+              für die Zustellung und die interne Dokumentation Ihrer
+              Anforderung. Unternehmen und Telefonnummer können Sie zur
+              Zuordnung freiwillig angeben. Ohne Name, E-Mail-Adresse und
+              Einwilligung ist kein Formularversand möglich. Eine
+              Newsletter-Anmeldung oder Einwilligung in Werbeanrufe ist damit
+              nicht verbunden.
+            </p>
+          </>
+        )}
+        <h2>Telefon, E-Mail und geschäftliche Anfragen</h2>
+        <p>
+          Wir verarbeiten Ihre Kontaktdaten und den Gesprächs- oder
+          Nachrichteninhalt. Geht es um einen Vertrag mit Ihnen oder um
+          vorvertragliche Schritte auf Ihren Wunsch, gilt Art. 6 Abs. 1 Buchst.
+          b DSGVO. Bei sonstiger Korrespondenz, insbesondere mit
+          Ansprechpartnern eines Unternehmens, ist unser berechtigtes Interesse
+          die sachgerechte Bearbeitung der geschäftlichen Anfrage nach Art. 6
+          Abs. 1 Buchst. f DSGVO.
+        </p>
+        <h2>Schutz der Formulare vor Missbrauch</h2>
+        <p>
+          Wir prüfen ein verborgenes Formularfeld und begrenzen wiederholte
+          Einsendungen. Dazu bilden wir aus IP-Adresse und E-Mail-Adresse
+          getrennte pseudonymisierte Kennungen. Die zugehörigen Zähler gelten
+          eine Stunde und werden nach Ablauf bei weiteren Anfragen bereinigt.
+          Bei Überschreitung kann der Versand vorübergehend blockiert sein.
+          Unser berechtigtes Interesse ist der Schutz vor Spam und Überlastung
+          nach Art. 6 Abs. 1 Buchst. f DSGVO.
+        </p>
+        <h2>Wer erhält Ihre Angaben?</h2>
+        <p>
+          Die Geschäftsführung bearbeitet Ihre Anfrage. Für das Hosting nutzen
+          wir Vercel, für die Speicherung der Formulardaten und der
+          Missbrauchszähler Supabase. Resend übermittelt die Formularnachrichten
+          und gegebenenfalls angeforderte Links per E-Mail. Spaceship leitet
+          eingehende E-Mails an das von der Geschäftsführung genutzte Postfach
+          weiter. Auch der Betreiber dieses Postfachs verarbeitet dabei die
+          Nachrichten.
+        </p>
+        <h2>Verarbeitung außerhalb des Europäischen Wirtschaftsraums</h2>
+        <p>
+          Bei Hosting, Datenbankbetrieb, Support oder E-Mail-Verkehr kann es
+          insbesondere zu einer Verarbeitung in den USA kommen. Für
+          Übermittlungen an entsprechend zertifizierte US-Empfänger kann der
+          Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy
+          Framework nach Art. 45 DSGVO gelten. Ist kein Angemessenheitsbeschluss
+          anwendbar, kommen insbesondere EU-Standardvertragsklauseln nach Art.
+          46 Abs. 2 Buchst. c DSGVO mit gegebenenfalls ergänzenden
+          Schutzmaßnahmen in Betracht. Auskunft über die im Einzelfall geltende
+          Grundlage und eine Kopie der Garantien erhalten Sie über die oben
+          genannte Kontaktadresse.
+        </p>
+        <h2>Wie lange bleiben Daten gespeichert?</h2>
+        <p>
+          Für gewöhnliche Anfragen ist der Abschluss der Bearbeitung maßgeblich.
+          Bei einem Widerruf entfällt die weitere Verarbeitung aufgrund der
+          Einwilligung. Nachweise der Einwilligung dürfen wir aufbewahren,
+          soweit dies zur Erfüllung unserer Nachweispflichten erforderlich ist
+          (Art. 6 Abs. 1 Buchst. c und Art. 7 Abs. 1 DSGVO). Für gesetzlich
+          aufzubewahrende Handelsbriefe gilt grundsätzlich eine Frist von sechs
+          Jahren ab Ende des Kalenderjahrs des Empfangs oder Versands (§ 257
+          HGB, Art. 6 Abs. 1 Buchst. c DSGVO).
+        </p>
+        <p>
+          Soweit zur Geltendmachung oder Abwehr konkreter Ansprüche
+          erforderlich, bewahren wir relevante Unterlagen im berechtigten
+          Interesse bis zum Ablauf der maßgeblichen Verjährungsfrist oder
+          Abschluss des Verfahrens auf (Art. 6 Abs. 1 Buchst. f DSGVO).
+          Entfallen die Zwecke und Aufbewahrungspflichten, sind die Daten zu
+          löschen.
+        </p>
+        <h2>Ihre Rechte und Widerruf</h2>
+        <p>
+          Sie können eine erteilte Einwilligung jederzeit mit Wirkung für die
+          Zukunft widerrufen, etwa per E-Mail an{" "}
+          <a href="mailto:info@fruehling-corporate.de">
+            info@fruehling-corporate.de
+          </a>
+          . Die Rechtmäßigkeit der vorherigen Verarbeitung bleibt unberührt.
+        </p>
+        <p>
+          Nach Maßgabe der Art. 15 bis 20 DSGVO können Sie Auskunft und eine
+          Kopie Ihrer Daten, Berichtigung, Löschung, Einschränkung der
+          Verarbeitung sowie Datenübertragbarkeit verlangen. Wir treffen keine
+          ausschließlich automatisierten Entscheidungen mit rechtlicher oder
+          ähnlich erheblicher Wirkung im Sinne von Art. 22 DSGVO.
+        </p>
+        <aside className="tint">
+          <h2>Widerspruch nach Art. 21 DSGVO</h2>
+          <p>
+            Bei einer Verarbeitung aufgrund berechtigter Interessen können Sie
+            aus Gründen Ihrer besonderen Situation jederzeit widersprechen. Wir
+            verarbeiten die betroffenen Daten dann nur bei nachweisbaren
+            zwingenden überwiegenden Gründen oder zur Geltendmachung, Ausübung
+            oder Verteidigung von Rechtsansprüchen weiter. Einer Verarbeitung
+            für Direktwerbung können Sie jederzeit ohne Begründung
+            widersprechen. Eine Nachricht an die oben genannte Adresse genügt.
+          </p>
+        </aside>
+        <h2>Beschwerderecht</h2>
+        <p>
+          Nach Art. 77 DSGVO können Sie sich an eine Aufsichtsbehörde wenden,
+          insbesondere an Ihrem gewöhnlichen Aufenthaltsort, Ihrem Arbeitsplatz
+          oder am Ort des vermuteten Verstoßes. In Hamburg erreichen Sie den
+          Hamburgischen Beauftragten für Datenschutz und Informationsfreiheit
+          über das{" "}
+          <a href="https://datenschutz-hamburg.de/service-information/beschwerde-oder-hinweis-einreichen/beschwerde-einreichen-allgemein">
+            Beschwerdeformular der Behörde
+          </a>
+          .
+        </p>
+      </>
     </article>
   );
 }
