@@ -16,24 +16,66 @@ export function Advisory() {
         <div className="wrap scene">
           <span className="kicker">Fruehling Advisory · Hamburg</span>
           <h1>
-            Was leistet ein Werk
+            Wie erreichen Sie
             <br />
-            unter Volllast?
+            Industriekunden?
           </h1>
           <p>
-            Ich bin Carl Frühling. Für Unternehmenskäufer prüfe ich Produktion
-            und Investitionsbedarf. Industrielle Zulieferer unterstütze ich in
-            Preisverhandlungen mit ihren Kunden.
+            Ich bin Carl Frühling. Ich unterstütze Technologieanbieter im
+            Vertrieb an Industrieunternehmen. Außerdem prüfe ich Werke vor einer
+            Übernahme und bereite Zulieferer auf Preisverhandlungen vor.
           </p>
           <div className="actions">
-            <Action topic="pruefung">Werksprüfung anfragen</Action>
-            <Action href="#verhandlung" secondary>
-              OEM-Verhandlungen
+            <Action topic="vertrieb">Vertrieb besprechen</Action>
+            <Action href="#vertrieb" secondary>
+              Beispiel Aurelytix
             </Action>
           </div>
         </div>
       </section>
-      <section id="pruefung" className="wrap block columns">
+      <section id="vertrieb" className="wrap block columns">
+        <div>
+          <span className="kicker">External Sales Advisory</span>
+          <h2>Welches Problem löst Ihr Produkt im Werk?</h2>
+          <p>
+            Die Werkleitung will wissen, ob sich eine zusätzliche Schicht lohnt.
+            Das Controlling fragt, wie viel Kapital die höheren Bestände binden.
+            Wer beiden dieselbe Software anbietet, braucht für jede Seite einen
+            eigenen Gesprächseinstieg.
+          </p>
+          <p>
+            Gemeinsam wählen wir passende Unternehmen aus. Ich identifiziere die
+            Ansprechpartner, spreche sie an und halte fest, wo Interesse
+            besteht, welche Einwände bleiben und ob sich ein weiterer Termin
+            lohnt.
+          </p>
+          <Action topic="vertrieb" secondary>
+            Zielkunden besprechen
+          </Action>
+        </div>
+        <div className="book">
+          <span className="kicker">Aus der Praxis · Aurelytix</span>
+          <h2>Mehr produzieren oder Bestände abbauen?</h2>
+          <p>
+            Für das Hamburger Softwareunternehmen Aurelytix habe ich im externen
+            Vertrieb diese Frage aufgegriffen. Wenn sich Kundenabrufe ändern,
+            kann die Absatzplanung schon wieder überholt sein, bevor das
+            Controlling alle Zahlen zusammengeführt hat.
+          </p>
+          <p>
+            In meinem LinkedIn-Beitrag zeige ich, wie KI-gestütztes Controlling
+            helfen kann, Absatzplanung, verfügbare Kapazität und Lagerbestände
+            gemeinsam zu beurteilen.
+          </p>
+          <Action
+            secondary
+            href="https://de.linkedin.com/posts/cfruehling_wie-k%C3%B6nnen-produktionsunternehmen-mit-ki-basiertem-activity-7465658292992786432-i0oj"
+          >
+            Beitrag auf LinkedIn lesen
+          </Action>
+        </div>
+      </section>
+      <section id="pruefung" className="wrap block columns ruled">
         <div>
           <span className="kicker">Operational Due Diligence</span>
           <h2>Trägt die Produktion den Businessplan?</h2>

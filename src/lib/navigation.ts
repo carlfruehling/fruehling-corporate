@@ -39,23 +39,25 @@ export const sites = {
   },
   advisory: {
     brand: "Advisory",
-    title: "Operational Due Diligence und OEM-Verhandlungen",
+    title: "External Sales Advisory, Due Diligence und OEM-Verhandlungen",
     description:
-      "Carl Frühling prüft Produktion und Investitionsbedarf vor dem Unternehmenskauf und bereitet industrielle Zulieferer auf Preisverhandlungen vor.",
+      "Carl Frühling unterstützt Technologieanbieter im Industrievertrieb, prüft Werke vor dem Kauf und bereitet Zulieferer auf OEM-Verhandlungen vor.",
     image: "hafen.webp",
     nav: [
+      ["Vertrieb", "/#vertrieb"],
       ["Due Diligence", "/#pruefung"],
       ["Verhandlungen", "/#verhandlung"],
       ["Über mich", "/about"],
       ["Downloads", "/downloads"],
     ],
-    topics: ["pruefung", "verhandlung", "sonstiges"],
+    topics: ["vertrieb", "pruefung", "verhandlung", "sonstiges"],
   },
 } as const;
 
 export const topics = {
   nachfolge: "Unternehmensnachfolge",
   vorstellung: "Ein Unternehmen vorstellen",
+  vertrieb: "External Sales Advisory",
   pruefung: "Operational Due Diligence",
   verhandlung: "Verhandlungsberatung",
   sonstiges: "Sonstige Anfrage",
