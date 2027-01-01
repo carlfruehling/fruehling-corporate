@@ -250,7 +250,7 @@ test("contact requires valid form and matching topic, handles Resend rejection",
   });
   const submit = async (
     overrides = {},
-    host = "www.fruehling-corporate.de",
+    host = "mbi.fruehling-corporate.de",
   ) => {
     const body = form({
       message: "Bitte um ein Gespräch",
@@ -290,6 +290,18 @@ test("contact requires valid form and matching topic, handles Resend rejection",
   assert.deepEqual([saved, sent], [2, 2]);
 });
 
+test("Portfolio and MBI have separate hosts and contact defaults", () => {
+  const { siteFromHost, baseFor, selectedTopic } = load("src/lib/navigation.ts");
+  assert.equal(siteFromHost("www.fruehling-corporate.de"), "corporate");
+  assert.equal(siteFromHost("fruehling-corporate.de"), "corporate");
+  assert.equal(siteFromHost("mbi.fruehling-corporate.de"), "mbi");
+  assert.equal(siteFromHost("MBI.localhost:4210"), "mbi");
+  assert.equal(baseFor("mbi", "localhost:4210"), "http://mbi.localhost:4210");
+  assert.equal(selectedTopic("corporate"), "sonstiges");
+  assert.equal(selectedTopic("mbi"), "nachfolge");
+  assert.equal(selectedTopic("mbi", "pruefung"), "nachfolge");
+});
+
 test("India mandates stay on the India host and use their own contact topics", () => {
   const { siteFromHost, baseFor, selectedTopic, sites } = load(
     "src/lib/navigation.ts",
@@ -317,7 +329,7 @@ test("India mandates stay on the India host and use their own contact topics", (
     "other",
   ]) {
     assert.equal(selectedTopic("india", topic), topic);
-    for (const host of ["corporate", "advisory", "engineering"]) {
+    for (const host of ["corporate", "mbi", "advisory", "engineering"]) {
       assert.notEqual(selectedTopic(host, topic), topic);
     }
   }

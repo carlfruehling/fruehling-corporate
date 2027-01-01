@@ -3,17 +3,26 @@ import Head from "next/head";
 import type { GetServerSideProps } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { siteFromHost, type Site } from "@/lib/navigation";
-import { sites, hosts } from "@/lib/navigation";
+import { Portfolio } from "@/components/portfolio";
+import { baseFor, siteFromHost, sites, hosts, type Site } from "@/lib/navigation";
 import { Succession } from "@/components/succession";
 import { Advisory } from "@/components/advisory";
 import { Engineering } from "@/components/engineering";
 
 // Landing pages only need the menu. Skip React hydration in production.
 export const config = { runtime: "nodejs", unstable_runtimeJS: false };
-export const getServerSideProps: GetServerSideProps<{ site: Site }> = async ({
-  req,
-}) => ({ props: { site: siteFromHost(req.headers.host ?? null) } });
+type Props = { site: Site; mbi: string; advisory: string };
+
+export const getServerSideProps: GetServerSideProps<Props> = async ({ req }) => {
+  const host = req.headers.host ?? null;
+  return {
+    props: {
+      site: siteFromHost(host),
+      mbi: baseFor("mbi", host),
+      advisory: baseFor("advisory", host),
+    },
+  };
+};
 
 const menuScript = `{
 const header=document.getElementById("start"),button=header.querySelector(".menu");
@@ -28,7 +37,7 @@ header.onfocusout=e=>{if(!header.contains(e.relatedTarget)) toggle(false)};
 header.onclick=e=>{if(e.target.closest("a"))toggle(false)};
 }`;
 
-export default function Home({ site }: { site: Site }) {
+export default function Home({ site, mbi, advisory }: Props) {
   const data = sites[site];
   const name = "Fruehling " + data.brand;
   const title = data.title + " | " + name;
@@ -41,7 +50,7 @@ export default function Home({ site }: { site: Site }) {
     legalName: "Fruehling Corporate GmbH",
     description: sites[site].description,
     url,
-    founder: { "@type": "Person", name: "Carl Frühling", url: url + "/about" },
+    founder: { "@type": "Person", name: "Carl Frühling", url: (site === "corporate" ? "https://" + hosts.mbi : url) + "/about" },
     email: "info@fruehling-corporate.de",
     address: {
       "@type": "PostalAddress",
@@ -83,6 +92,8 @@ export default function Home({ site }: { site: Site }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
         {site === "corporate" ? (
+          <Portfolio mbi={mbi} advisory={advisory} />
+        ) : site === "mbi" ? (
           <Succession />
         ) : site === "advisory" ? (
           <Advisory />

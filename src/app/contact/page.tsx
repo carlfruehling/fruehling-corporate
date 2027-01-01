@@ -5,6 +5,10 @@ import { selectedTopic, sites, topics } from "@/lib/navigation";
 
 const copy = {
   corporate: [
+    "Kontakt aufnehmen",
+    "Schreiben Sie mir kurz, worum es geht und wie ich Sie am besten erreiche.",
+  ],
+  mbi: [
     "Vertraulich sprechen",
     "Für ein erstes Gespräch genügen Branche, Region und Ihre Vorstellung vom Zeitpunkt der Übergabe. Sie können den Betrieb zunächst anonym beschreiben.",
   ],

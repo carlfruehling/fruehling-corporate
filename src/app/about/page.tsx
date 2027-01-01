@@ -2,7 +2,7 @@ import { IndiaProfile } from "@/components/india";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { Action, Facts, Invitation } from "@/components/content";
-import { currentSite, pageMeta } from "@/lib/site";
+import { currentSite, pageMeta, siteURL } from "@/lib/site";
 
 export async function generateMetadata() {
   const site = await currentSite();
@@ -12,7 +12,7 @@ export async function generateMetadata() {
       "Carl Frühling · Industrial representative in Europe",
       "Meet Carl Frühling, a mechanical engineer in Hamburg with experience in plant management in Pune and global automotive sales.",
     );
-  const personal = site === "corporate";
+  const personal = site === "mbi";
   return pageMeta(
     "/about",
     "Carl Frühling · Maschinenbauingenieur und Unternehmer",
@@ -25,8 +25,9 @@ export async function generateMetadata() {
 export default async function About() {
   const site = await currentSite();
   if (site === "india") return <IndiaProfile />;
+  if (site === "corporate") redirect((await siteURL("mbi")) + "/about");
   if (site === "engineering") redirect("/");
-  const personal = site === "corporate";
+  const personal = site === "mbi";
   return (
     <>
       <section className="wrap block bio">

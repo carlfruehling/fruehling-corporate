@@ -90,7 +90,7 @@ export function SiteHeader({
           <span>
             {english
               ? "Get in touch"
-              : site === "corporate"
+              : site === "mbi"
                 ? "Gespräch vereinbaren"
                 : site === "advisory"
                   ? "Projekt besprechen"

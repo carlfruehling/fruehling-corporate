@@ -1,7 +1,8 @@
-export type Site = "corporate" | "advisory" | "engineering" | "india";
+export type Site = "corporate" | "mbi" | "advisory" | "engineering" | "india";
 
 const domain = "fruehling-corporate.de";
 export const hosts = {
+  mbi: "mbi." + domain,
   corporate: "www." + domain,
   advisory: "advisory." + domain,
   india: "india." + domain,
@@ -10,7 +11,7 @@ export const hosts = {
 
 export function siteFromHost(host: string | null): Site {
   const name = host?.toLowerCase().split(":")[0];
-  for (const site of ["advisory", "engineering", "india"] as const) {
+  for (const site of ["mbi", "advisory", "engineering", "india"] as const) {
     if (name === hosts[site] || name === site + ".localhost") return site;
   }
   return "corporate";
@@ -18,7 +19,7 @@ export function siteFromHost(host: string | null): Site {
 
 export function baseFor(site: Site, host: string | null) {
   const local = host?.match(
-    /^(?:(?:engineering|advisory|india)\.)?(?:localhost|127\.0\.0\.1)(:\d{1,5})?$/i,
+    /^(?:(?:mbi|engineering|advisory|india)\.)?(?:localhost|127\.0\.0\.1)(:\d{1,5})?$/i,
   );
   if (!local) return "https://" + hosts[site];
   const name = site === "corporate" ? "localhost" : site + ".localhost";
@@ -28,6 +29,15 @@ export function baseFor(site: Site, host: string | null) {
 export const sites = {
   corporate: {
     brand: "Corporate",
+    title: "Portfolio von Carl Frühling",
+    description:
+      "Unternehmensnachfolge und Unternehmensberatung mit Carl Frühling in Hamburg. Wählen Sie den passenden Bereich für Ihr Anliegen.",
+    image: "carl.webp",
+    nav: [["Portfolio", "/"]],
+    topics: ["sonstiges", "nachfolge", "vorstellung", "vertrieb", "pruefung", "verhandlung"],
+  },
+  mbi: {
+    brand: "MBI",
     title: "Unternehmensnachfolge in Hamburg und Norddeutschland",
     description:
       "Carl Frühling sucht einen etablierten Industriebetrieb in Hamburg, Schleswig-Holstein oder im Norden, den er persönlich übernimmt und langfristig führt.",
